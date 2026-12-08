@@ -20,6 +20,7 @@
 
         <nav class="menu">
             <a href="#inicio">INICIO</a>
+            <a href="#historia">LA HISTORIA</a>
             <a href="#personajes">PERSONAJES</a>
             <a href="#cartas">CARTAS</a>
         </nav>
@@ -34,16 +35,157 @@
 
             <p class="firma">by foolforKook</p>
         </div>
-
     </main>
-    <!-- ENCABEZADO PERSONAJES -->
+
+    <!-- LA HISTORIA / PRÓLOGO -->
+    <section class="encabezado-historia" id="historia">
+        <img src="./img/Historia.png" alt="La historia" class="imagen-historia">
+
+        <div class="contenedor-prologo">
+
+            <p class="subtitulo-seccion">BEFORE THE STORY BEGINS</p>
+
+            <h2 class="titulo-prologo">Leave a Light On</h2>
+
+            <p class="frase-prologo">
+                Every story begins with something left unsaid.
+            </p>
+            <div class="pagina-prologo activa" id="pagina-1">
+                <p class="numero-pagina">01</p>
+
+                <p>
+                    Hay personas que llegan a tu vida tan despacio que no te das cuenta
+                    del momento exacto en el que se vuelven imprescindibles.
+                </p>
+
+                <p>
+                    Al principio son solo una conversación más, una risa que reconoces
+                    entre muchas otras, alguien a quien buscas con la mirada cuando
+                    entras a un lugar.
+                </p>
+
+                <p>
+                    Y después, sin pedir permiso, se convierten en parte de tus días.
+                    En las canciones que escuchas, en los lugares que visitas y hasta
+                    en las cosas pequeñas que quisieras contarle a alguien.
+                </p>
+
+                <p>
+                    Lo extraño es que nunca sabes cuándo algo cotidiano está a punto
+                    de convertirse en un recuerdo.
+                </p>
+            </div>
+
+            <div class="pagina-prologo" id="pagina-2">
+                <p class="numero-pagina">02</p>
+
+                <p>
+                    Supongo que esa es la parte más complicada de crecer junto a alguien:
+                    aprenderse sus gestos, sus silencios, sus manías… y aun así descubrir
+                    que hay cosas que nunca llegaste a conocer.
+                </p>
+
+                <p>
+                    Porque puedes pasar años al lado de una persona y seguir sin saber
+                    qué piensa cuando te mira un segundo de más.
+                </p>
+
+                <p>
+                    Puedes conocer su canción favorita, su manera de reír y hasta la
+                    forma en la que dice tu nombre, pero no tener la menor idea de lo
+                    que significa para ella escuchar el tuyo.
+                </p>
+
+                <p>
+                    A veces, la distancia más grande entre dos personas no se mide en
+                    kilómetros. Se mide en todas las cosas que no se atreven a decirse.
+                </p>
+            </div>
+
+            <div class="pagina-prologo" id="pagina-3">
+                <p class="numero-pagina">03</p>
+
+                <p>
+                    Hay sentimientos que empiezan como un secreto pequeño. Uno que
+                    parece inofensivo mientras nadie lo descubre.
+                </p>
+
+                <p>
+                    Se guardan en mensajes que nunca se envían, en miradas que duran
+                    demasiado poco y en respuestas que se piensan una y otra vez antes
+                    de pronunciarlas.
+                </p>
+
+                <p>
+                    Hasta que llega un momento en el que guardar silencio también
+                    significa elegir algo.
+                </p>
+
+                <p>
+                    Y entonces aparecen las preguntas: ¿qué habría pasado si hubiera
+                    hablado antes?, ¿si hubiera entendido las señales?, ¿si hubiera
+                    sabido que aquella tarde no volvería a repetirse?
+                </p>
+
+                <p>
+                    Pero el tiempo no tiene la costumbre de esperar a que encontremos
+                    las palabras correctas.
+                </p>
+            </div>
+
+            <div class="pagina-prologo" id="pagina-4">
+                <p class="numero-pagina">04</p>
+
+                <p>
+                    Quizá algunas historias no comienzan cuando dos personas se conocen,
+                    sino mucho antes: en todas esas pequeñas cosas que las acercan sin
+                    que lo sepan.
+                </p>
+
+                <p>
+                    Y quizá tampoco terminan cuando se separan.
+                </p>
+
+                <p>
+                    Porque hay recuerdos que encuentran la manera de quedarse.
+                    Personas que, incluso después de mucho tiempo, siguen ocupando
+                    un lugar en alguna parte de nosotros.
+                </p>
+
+                <p>
+                    Esta es una historia sobre dos personas, dos versiones y todas
+                    esas palabras que llegaron demasiado tarde… o que quizá todavía
+                    estaban esperando su momento.
+                </p>
+
+                <p>
+                    Una historia que merece ser escuchada desde ambos lados.
+                </p>
+
+                <p><em>Some stories are never really over.</em></p>
+                <p><em>Welcome to Leave a Light On.</em></p>
+            </div>
+
+            <!-- CONTROLES DEL PRÓLOGO -->
+            <div class="navegacion-prologo">
+
+                <button id="anterior-pagina" disabled>←</button>
+
+                <span id="contador-paginas">01 / 04</span>
+
+                <button id="siguiente-pagina">→</button>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- PERSONAJES -->
     <section class="encabezado-personajes">
         <p class="subtitulo-seccion">CHAPTER I</p>
         <h2>Two sides of a story.</h2>
         <p class="frase-seccion">Between the lines, there is more than one truth.</p>
     </section>
 
-    <!-- PERSONAJES -->
     <section class="personajes" id="personajes">
 
         <div class="personaje chica">
@@ -61,25 +203,193 @@
         </div>
 
     </section>
+    <!-- CHAPTER III — PAGES WE NEVER READ -->
+
+    <section class="encabezado-recuerdos">
+        <p class="subtitulo-seccion">CHAPTER II</p>
+        <h2>Pages We Never Read</h2>
+        <p class="frase-seccion">
+            Some memories were never meant to be forgotten.
+        </p>
+    </section>
+
+    <section class="recuerdos" id="recuerdos">
+
+        <!-- RECUERDO 01 -->
+        <article class="recuerdo recuerdo-lea">
+            <div class="foto-recuerdo">
+                <img src="./img/taeylea.jpeg" alt="Un recuerdo de Lea">
+                <span class="numero-recuerdo">01</span>
+            </div>
+
+            <div class="nota-recuerdo">
+                <p class="etiqueta-recuerdo">LEA'S POV</p>
+                <h3>The Beginning</h3>
+                <p class="fragmento-recuerdo">
+                    "Llevo años enamorada de él, y jamás se ha dado cuenta.
+                    Pero le gusta alguien más."
+                </p>
+                <button class="abrir-recuerdo" data-memoria="0">
+                    OPEN MEMORY ↗
+                </button>
+            </div>
+        </article>
+
+        <!-- RECUERDO 02 -->
+        <article class="recuerdo recuerdo-tae">
+            <div class="foto-recuerdo">
+                <img src="./img/taetite.jpeg" alt="Un recuerdo de Taehyung">
+                <span class="numero-recuerdo">02</span>
+            </div>
+
+            <div class="nota-recuerdo">
+                <p class="etiqueta-recuerdo">TAEHYUNG'S POV</p>
+                <h3>The Things We Lost</h3>
+                <p class="fragmento-recuerdo">
+                    "Se fue... cruzó la gran puerta y desapareció de mi vista...
+                    pero no de mi corazón ni de mi mente."
+                </p>
+                <button class="abrir-recuerdo" data-memoria="1">
+                    OPEN MEMORY ↗
+                </button>
+            </div>
+        </article>
+
+        <!-- RECUERDO 03 -->
+        <article class="recuerdo recuerdo-monaco">
+            <div class="foto-recuerdo">
+                <img src="./img/Monaco.jpeg" alt="Un recuerdo de Mónaco">
+                <span class="numero-recuerdo">03</span>
+            </div>
+
+            <div class="nota-recuerdo">
+                <p class="etiqueta-recuerdo">MONACO · BOTH SIDES</p>
+                <h3>Somewhere in Monaco</h3>
+                <p class="fragmento-recuerdo">
+                    "Te extrañé mucho, niñita."
+                </p>
+                <button class="abrir-recuerdo" data-memoria="2">
+                    OPEN MEMORY ↗
+                </button>
+            </div>
+        </article>
+
+    </section>
+    <!-- VENTANA DE RECUERDOS -->
+
+    <div class="ventana-recuerdo" id="ventana-recuerdo">
+
+        <div class="hoja-recuerdo">
+
+            <button class="cerrar-recuerdo" id="cerrar-recuerdo">
+                ×
+            </button>
+
+            <p class="etiqueta-recuerdo" id="modal-etiqueta"></p>
+
+            <h2 id="modal-titulo"></h2>
+
+            <div class="texto-modal" id="modal-texto"></div>
+
+            <p class="firma-recuerdo">NEVER SENT ♡</p>
+
+        </div>
+
+    </div>
     <!-- CARTAS -->
     <section class="encabezado-cartas">
-        <p class="subtitulo-seccion">CHAPTER II</p>
+        <p class="subtitulo-seccion">CHAPTER III</p>
         <h2>Dear, someone...</h2>
         <p class="frase-seccion">
             Algunas palabras merecen encontrar su camino al papel.
         </p>
     </section>
     <section class="cartas" id="cartas">
+
         <div class="contenedor-maquina">
             <img src="./img/maquina.png" alt="Máquina de escribir" class="imagen-maquina">
-            <textarea class="area-escritura" placeholder="Comienza a escribir tu carta..."></textarea>
+
+            <textarea class="area-escritura" id="area-escritura" placeholder="Comienza a escribir tu carta..."
+                maxlength="1200"></textarea>
         </div>
+
+        <div class="interaccion-cartas">
+
+            <p class="instruccion-cartas">
+                WHO WOULD YOU LIKE TO WRITE TO?
+            </p>
+
+            <div class="seleccion-personaje">
+                <button class="personaje-carta" data-personaje="lea">
+                    LEA
+                </button>
+
+                <button class="personaje-carta" data-personaje="taehyung">
+                    TAEHYUNG
+                </button>
+            </div>
+
+            <button id="enviar-carta" class="boton-enviar-carta">
+                SEND YOUR LETTER ↗
+            </button>
+
+
+
+
+            <div id="respuesta-carta" class="respuesta-carta" hidden>
+
+                <button id="volver-cartas" class="volver-cartas">
+                    ← BACK TO YOUR LETTER
+                </button>
+
+                <div class="escena-completa">
+
+                    <p class="titulo-respuesta">SOME WORDS WERE MEANT TO FIND YOU</p>
+
+                    <div class="sobre-3d" id="sobre-3d">
+
+                        <div class="sobre-fondo"></div>
+
+                        <article class="carta-recibida" id="carta-recibida">
+                            <p id="nombre-respuesta"></p>
+
+                            <div id="texto-respuesta"></div>
+
+                            <p id="firma-respuesta"></p>
+                        </article>
+
+                        <div class="sobre-frente"></div>
+
+                        <div class="sobre-solapa"></div>
+
+                        <div class="sello-cera" id="sello-cera">L</div>
+
+                    </div>
+
+                    <p class="nota-respuesta">A LITTLE SOMETHING, JUST FOR YOU.</p>
+
+                    <div class="acciones-respuesta" id="acciones-respuesta" hidden>
+
+                        <button id="leer-de-nuevo" class="boton-respuesta">
+                            READ AGAIN ↗
+                        </button>
+
+                        <button id="escribir-otra" class="boton-respuesta">
+                            WRITE ANOTHER ↗
+                        </button>
+
+                        <button id="descubrir-historia" class="boton-respuesta">
+                            DISCOVER THE STORY ↗
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
     </section>
     <script src="./js/script.js"></script>
-    </main>
-
-</body>
-</p>
 </body>
 
 </html>

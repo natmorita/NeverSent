@@ -96,6 +96,26 @@ body {
     color: #52375b;
 }
 
+/* HISTORIA Y PRÓLOGO */
+
+.encabezado-historia {
+    width: 100%;
+    padding: 65px 20px 100px;
+    background-color: #f3ede5;
+    color: #52375b;
+    text-align: center;
+}
+
+.imagen-historia {
+    width: 100%;
+    max-width: 1100px;
+    height: 250px;
+    object-fit: cover;
+    object-position: 65% center;
+    display: block;
+    margin: 0 auto 60px;
+}
+
 /* SECCIÓN DE PERSONAJES */
 .personajes {
     width: 100%;
@@ -106,7 +126,7 @@ body {
     align-items: center;
 
     gap: 0;
-    padding: 10%;
+    padding: 5%;
     background-color: #f3ede5;
 }
 
@@ -135,7 +155,7 @@ body {
 .subtitulo-seccion {
     font-family: 'Perandory', sans-serif;
     font-size: 13px;
-    letter-spacing: 4px;
+    letter-spacing: 5px;
     margin-bottom: 18px;
 }
 
@@ -149,6 +169,7 @@ body {
     font-family: 'Perandory', sans-serif;
     font-size: 19px;
     margin-top: 12px;
+    letter-spacing: 3px;
 }
 
 /* HOVER DE PERSONAJES */
@@ -213,30 +234,37 @@ body {
 
 /* SECCIÓN DE CARTAS */
 
+.encabezado-cartas {
+    width: 100%;
+    padding: 65px 20px 35px;
+    text-align: center;
+    background-color: #f3ede5;
+    color: #52375b;
+}
+
+.encabezado-cartas h2 {
+    font-family: 'Amoresa', serif;
+    font-size: 48px;
+    font-weight: normal;
+}
+
 .cartas {
     width: 100%;
-    min-height: 100vh;
+    min-height: 80vh;
     background-color: #f3ede5;
     display: flex;
-    justify-content: center;
+    flex-direction: column;
+    justify-content: flex-start;
     align-items: center;
+    gap: 0;
+    padding: 45px 0 70px;
 }
 
 .contenedor-maquina {
+    position: relative;
     width: 80%;
     max-width: 1000px;
-}
-
-.imagen-maquina {
-    width: 100%;
-    height: auto;
-    display: block;
-}
-
-.contenedor-maquina {
-    width: 100%;
-    max-width: 1000px;
-    position: relative;
+    margin: 0 auto;
 }
 
 .imagen-maquina {
@@ -257,28 +285,852 @@ body {
     outline: none;
     resize: none;
 
-    font-family: 'Perandory', sans-serif;
+    font-family: 'Courier New', monospace;
     font-size: 18px;
     color: #52375b;
     line-height: 1.5;
 }
 
-.encabezado-cartas {
+.interaccion-cartas {
     width: 100%;
-    padding: 65px 20px 35px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     text-align: center;
-    background-color: #f3ede5;
+    margin-top: 0;
+    padding: 25px 20px 50px;
     color: #52375b;
 }
 
-.encabezado-cartas h2 {
-    font-family: 'Amoresa', serif;
-    font-size: 48px;
-    font-weight: normal;
+.instruccion-cartas {
+    font-family: 'Perandory', sans-serif;
+    font-size: 14px;
+    letter-spacing: 3px;
+    margin-bottom: 25px;
 }
 
-.encabezado-cartas p {
+.seleccion-personaje {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 30px;
+}
+
+.personaje-carta {
+    background: transparent;
+    border: 1px solid #a77d9b;
+    color: #52375b;
+    padding: 12px 30px;
     font-family: 'Perandory', sans-serif;
+    font-size: 14px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.personaje-carta:hover,
+.personaje-carta.seleccionado {
+    background: #52375b;
+    color: #f3ede5;
+    border-color: #52375b;
+}
+
+/* SEND YOUR LETTER */
+
+.boton-enviar-carta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 245px;
+    padding: 17px 35px;
+
+    background: #52375b;
+    border: 1px solid #52375b;
+    color: #f3ede5;
+
+    font-family: 'Perandory', sans-serif;
+    font-size: 14px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+
+    cursor: pointer;
+
+    transition:
+        background 0.35s ease,
+        color 0.35s ease,
+        transform 0.35s ease,
+        box-shadow 0.35s ease;
+
+    box-shadow: 0 5px 15px rgba(82, 55, 91, 0.12);
+}
+
+.boton-enviar-carta:hover {
+    background: transparent;
+    color: #52375b;
+    transform: translateY(-3px);
+    box-shadow: 0 9px 20px rgba(82, 55, 91, 0.12);
+}
+
+.boton-enviar-carta:active {
+    transform: translateY(0);
+    box-shadow: none;
+}
+
+.boton-enviar-carta:disabled {
+    opacity: 0.5;
+    cursor: wait;
+    transform: none;
+    box-shadow: none;
+}
+
+.boton-enviar-carta:focus-visible {
+    outline: 2px solid #a77d9b;
+    outline-offset: 5px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+    .contenedor-maquina {
+        width: 96%;
+    }
+
+    .interaccion-cartas {
+        padding: 20px 15px 40px;
+    }
+
+    .seleccion-personaje {
+        gap: 12px;
+    }
+
+    .personaje-carta {
+        padding: 11px 22px;
+    }
+
+    .boton-enviar-carta {
+        min-width: 215px;
+        padding: 15px 25px;
+        font-size: 12px;
+        letter-spacing: 2px;
+    }
+}
+
+/* =================================
+   PRÓLOGO — LEAVE A LIGHT ON
+================================= */
+
+.contenedor-prologo {
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+.contenedor-prologo .subtitulo-seccion {
+    margin-bottom: 25px;
+}
+
+.titulo-prologo {
+    font-family: 'Amoresa', serif;
+    font-size: 65px;
+    font-weight: normal;
+    margin-bottom: 15px;
+}
+
+.frase-prologo {
+    font-family: 'Perandory', sans-serif;
+    font-size: 21px;
+    letter-spacing: 4px;
+    margin-bottom: 55px;
+}
+
+/* PÁGINAS DEL LIBRO */
+.pagina-prologo {
+    display: none;
+    min-height: 260px;
+    text-align: left;
+    animation: aparecer-pagina 0.6s ease;
+}
+
+.libro-prologo {
+    position: relative;
+    max-width: 700px;
+    min-height: 390px;
+    margin: 0 auto;
+    padding: 55px 65px 35px;
+    background-color: #faf7f1;
+    border: 1px solid rgba(82, 55, 91, 0.15);
+    box-shadow: 0 12px 35px rgba(50, 35, 50, 0.08);
+}
+
+.pagina-prologo p:not(.numero-pagina) {
+    font-family: 'Georgia', serif;
     font-size: 19px;
-    margin-top: 12px;
+    line-height: 1.9;
+    letter-spacing: 0.2px;
+    margin-bottom: 24px;
+}
+
+.pagina-prologo.activa {
+    display: block;
+}
+
+.numero-pagina {
+    font-family: 'Perandory', sans-serif;
+    font-size: 13px;
+    letter-spacing: 3px;
+}
+
+/* CONTROLES DEL LIBRO */
+
+.navegacion-prologo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 35px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(82, 55, 91, 0.2);
+}
+
+.navegacion-prologo button {
+    background: transparent;
+    border: none;
+    color: #52375b;
+    font-size: 25px;
+    cursor: pointer;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.navegacion-prologo button:hover {
+    transform: scale(1.2);
+}
+
+.navegacion-prologo button:disabled {
+    opacity: 0.25;
+    cursor: default;
+    transform: none;
+}
+
+#contador-paginas {
+    font-family: 'Perandory', sans-serif;
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+/* ANIMACIÓN ENTRE PÁGINAS */
+
+@keyframes aparecer-pagina {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ADAPTACIÓN A CELULARES */
+
+@media (max-width: 600px) {
+
+    .encabezado-historia {
+        padding: 40px 18px 70px;
+    }
+
+    .imagen-historia {
+        margin-bottom: 45px;
+    }
+
+    .titulo-prologo {
+        font-size: 45px;
+    }
+
+    .frase-prologo {
+        font-size: 17px;
+        margin-bottom: 35px;
+    }
+
+    .libro-prologo {
+        padding: 35px 25px 25px;
+        min-height: 420px;
+    }
+
+    .pagina-prologo p:not(.numero-pagina) {
+        font-size: 18px;
+    }
+}
+
+/* ============================= */
+/* CHAPTER III — PAGES WE NEVER READ */
+/* ============================= */
+
+.encabezado-recuerdos {
+    padding: 65px 20px 45px;
+    background: #f3ede5;
+    color: #52375b;
+    text-align: center;
+}
+
+.recuerdos {
+    background: #f3ede5;
+    color: #52375b;
+    padding: 45px 8% 110px;
+    display: flex;
+    flex-direction: column;
+    gap: 85px;
+    overflow: hidden;
+}
+
+.recuerdo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 75px;
+    max-width: 1050px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.recuerdo:nth-child(even) {
+    flex-direction: row-reverse;
+}
+
+.foto-recuerdo {
+    position: relative;
+    flex: 0 0 42%;
+    padding: 14px 14px 45px;
+    background: #fffdf8;
+    box-shadow: 0 12px 30px rgba(50, 35, 45, 0.15);
+    transform: rotate(-3deg);
+    transition: transform 0.4s ease;
+}
+
+.recuerdo:nth-child(even) .foto-recuerdo {
+    transform: rotate(3deg);
+}
+
+.recuerdo .foto-recuerdo:hover {
+    transform: rotate(0deg) scale(1.03);
+}
+
+.foto-recuerdo img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+}
+
+.numero-recuerdo {
+    position: absolute;
+    bottom: 13px;
+    right: 18px;
+    font-family: 'Perandory', sans-serif;
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: #8b7188;
+}
+
+.nota-recuerdo {
+    flex: 1;
+    max-width: 390px;
+}
+
+.etiqueta-recuerdo {
+    font-family: 'Perandory', sans-serif;
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: #a77d9b;
+    margin-bottom: 15px;
+}
+
+.nota-recuerdo h3 {
+    font-family: 'Amoresa', serif;
+    font-size: 42px;
+    font-weight: normal;
+    margin-bottom: 22px;
+}
+
+.fragmento-recuerdo {
+    font-family: 'Georgia', serif;
+    font-size: 18px;
+    line-height: 1.8;
+    color: #65556a;
+    margin-bottom: 25px;
+}
+
+.abrir-recuerdo {
+    font-family: 'Perandory', sans-serif;
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: #a77d9b;
+}
+
+/* VERSIÓN PARA CELULAR */
+
+@media (max-width: 700px) {
+    .recuerdos {
+        padding: 35px 8% 75px;
+        gap: 65px;
+    }
+
+    .recuerdo,
+    .recuerdo:nth-child(even) {
+        flex-direction: column;
+        gap: 35px;
+    }
+
+    .foto-recuerdo {
+        flex: none;
+        width: 85%;
+    }
+
+    .nota-recuerdo {
+        width: 100%;
+        text-align: center;
+    }
+
+    .nota-recuerdo h3 {
+        font-size: 34px;
+    }
+
+    .fragmento-recuerdo {
+        font-size: 16px;
+    }
+}
+
+/* ============================= */
+/* VENTANA DE LECTURA */
+/* ============================= */
+
+.ventana-recuerdo {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(35, 24, 38, 0.78);
+    backdrop-filter: blur(5px);
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+}
+
+.ventana-recuerdo.activa {
+    display: flex;
+    animation: aparecer-ventana 0.35s ease;
+}
+
+.hoja-recuerdo {
+    position: relative;
+    background: #faf7f1;
+    color: #52375b;
+    width: 100%;
+    max-width: 680px;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 75px 85px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+    animation: aparecer-hoja 0.4s ease;
+}
+
+.cerrar-recuerdo {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    border: none;
+    background: transparent;
+    color: #52375b;
+    font-size: 32px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.cerrar-recuerdo:hover {
+    transform: rotate(90deg);
+}
+
+.hoja-recuerdo h2 {
+    font-family: 'Amoresa', serif;
+    font-size: 45px;
+    font-weight: normal;
+    margin: 15px 0 30px;
+}
+
+.texto-modal p {
+    font-family: 'Georgia', serif;
+    font-size: 17px;
+    line-height: 1.9;
+    color: #65556a;
+    margin-bottom: 22px;
+}
+
+.firma-recuerdo {
+    font-family: 'Perandory', sans-serif;
+    font-size: 12px;
+    letter-spacing: 4px;
+    text-align: center;
+    margin-top: 45px;
+    color: #a77d9b;
+}
+
+.abrir-recuerdo {
+    border: none;
+    background: transparent;
+    padding: 0;
+    cursor: pointer;
+    transition: letter-spacing 0.3s ease;
+}
+
+.abrir-recuerdo:hover {
+    letter-spacing: 3px;
+}
+
+@keyframes aparecer-ventana {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes aparecer-hoja {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* VERSIÓN PARA CELULAR */
+
+@media (max-width: 600px) {
+    .hoja-recuerdo {
+        padding: 65px 28px 40px;
+    }
+
+    .hoja-recuerdo h2 {
+        font-size: 34px;
+    }
+
+    .texto-modal p {
+        font-size: 16px;
+    }
+}
+
+/* ===================================== */
+/* NEVER SENT — FULLSCREEN LETTER SCENE */
+/* ===================================== */
+
+.respuesta-carta {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    background:
+        radial-gradient(ellipse at 50% 42%, #fffaf4 0%, #f1e5dd 65%, #dfcfc8 100%);
+    overflow-y: auto;
+    overflow-x: hidden;
+    perspective: 1600px;
+}
+
+.respuesta-carta[hidden] {
+    display: none;
+}
+
+.volver-cartas {
+    position: absolute;
+    top: 35px;
+    left: 40px;
+    z-index: 20;
+    border: none;
+    background: transparent;
+    color: #52375b;
+    font-family: 'Perandory', sans-serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+    cursor: pointer;
+}
+
+.volver-cartas:hover {
+    opacity: 0.55;
+}
+
+.escena-completa {
+    min-height: 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    padding: 90px 20px 60px;
+}
+
+.titulo-respuesta {
+    font-family: 'Perandory', sans-serif;
+    color: #80546d;
+    font-size: 14px;
+    letter-spacing: 5px;
+    text-align: center;
+    margin-bottom: 70px;
+}
+
+.sobre-3d {
+    position: relative;
+    width: min(650px, 82vw);
+    height: min(390px, 50vw);
+    min-height: 230px;
+    transform-style: preserve-3d;
+    filter: drop-shadow(0 35px 35px rgba(65, 42, 55, 0.22));
+    transition: transform 1s ease;
+}
+
+/* PARTE TRASERA */
+
+.sobre-fondo {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(145deg, #e9d8cd, #cdb3a8);
+    border: 1px solid #c6aa9d;
+    border-radius: 5px;
+    z-index: 1;
+}
+
+/* CARTA */
+
+.carta-recibida {
+    position: absolute;
+    left: 8%;
+    top: 5%;
+    width: 84%;
+    min-height: 90%;
+    box-sizing: border-box;
+    padding: 55px 60px;
+    background: #fffdf8;
+    color: #52375b;
+    opacity: 0;
+    z-index: 2;
+    transform: translateY(90px) scale(0.95);
+    transition:
+        transform 1.5s cubic-bezier(.2,.8,.2,1),
+        opacity 0.8s ease;
+    box-shadow: 0 12px 40px rgba(50, 35, 45, 0.15);
+}
+
+/* FRENTE DEL SOBRE */
+
+.sobre-frente {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(145deg, #ead8cd, #d7beb2);
+    clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%);
+    z-index: 3;
+}
+
+/* SOLAPA */
+
+.sobre-solapa {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(160deg, #d5b9ae, #b9958e);
+    clip-path: polygon(0 0, 100% 0, 50% 60%);
+    transform-origin: top center;
+    transition: transform 1s ease;
+    z-index: 4;
+}
+
+/* SELLO */
+
+.sello-cera {
+    position: absolute;
+    top: 43%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 75px;
+    height: 75px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #a66b76, #713b52 75%);
+    color: #f8e9dc;
+    font-family: 'Amoresa', serif;
+    font-size: 20px;
+    text-align: center;
+    box-shadow:
+        0 5px 12px rgba(60, 25, 40, 0.3),
+        inset 0 2px 5px rgba(255,255,255,0.2);
+    z-index: 5;
+    transition: opacity 0.5s ease;
+}
+
+/* APERTURA */
+
+.respuesta-carta.abierta .sobre-solapa {
+    transform: rotateX(180deg);
+}
+
+.respuesta-carta.abierta .sello-cera {
+    opacity: 0;
+}
+
+.respuesta-carta.abierta .carta-recibida {
+    opacity: 1;
+    transform: translateY(-130px) scale(1);
+    transition-delay: 0.65s;
+    z-index: 6;
+}
+
+/* TEXTO */
+
+#nombre-respuesta {
+    font-family: 'Perandory', sans-serif;
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: #a77d9b;
+    margin-bottom: 35px;
+}
+
+#texto-respuesta {
+    font-family: Georgia, serif;
+    font-size: 18px;
+    line-height: 2;
+    white-space: pre-wrap;
+}
+
+#firma-respuesta {
+    margin-top: 40px;
+    font-family: 'Amoresa', cursive;
+    font-size: 30px;
+    text-align: right;
+    color: #80546d;
+}
+
+.nota-respuesta {
+    margin-top: 55px;
+    font-family: 'Perandory', sans-serif;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: #987b8c;
+    text-align: center;
+}
+
+
+/* ACCIONES DESPUÉS DE LA RESPUESTA */
+
+.acciones-respuesta {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 45px;
+    padding-bottom: 20px;
+    animation: aparecerAcciones 1s ease forwards;
+}
+
+.acciones-respuesta[hidden] {
+    display: none;
+}
+
+.boton-respuesta {
+    background: transparent;
+    border: 1px solid rgba(128, 84, 109, 0.45);
+    padding: 15px 22px;
+    color: #80546d;
+    font-family: 'Perandory', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.35s ease;
+}
+
+.boton-respuesta:hover {
+    background: #80546d;
+    border-color: #80546d;
+    color: #fffaf4;
+    transform: translateY(-3px);
+}
+
+.boton-respuesta:active {
+    transform: translateY(0);
+}
+
+.boton-respuesta:focus-visible {
+    outline: 2px solid #a77d9b;
+    outline-offset: 5px;
+}
+
+@keyframes aparecerAcciones {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* PANTALLAS PEQUEÑAS */
+
+@media (max-width: 600px) {
+
+    .volver-cartas {
+        top: 22px;
+        left: 18px;
+        font-size: 10px;
+    }
+
+    .escena-completa {
+        padding: 90px 15px 45px;
+    }
+
+    .titulo-respuesta {
+        font-size: 11px;
+        letter-spacing: 3px;
+        margin-bottom: 55px;
+    }
+
+    .sobre-3d {
+        width: 88vw;
+        height: 58vw;
+    }
+
+    .carta-recibida {
+        padding: 30px 22px;
+    }
+
+    #texto-respuesta {
+        font-size: 15px;
+    }
+
+    .respuesta-carta.abierta .carta-recibida {
+        transform: translateY(-90px) scale(1);
+    }
+
+    .nota-respuesta {
+        font-size: 9px;
+    }
+
+        .acciones-respuesta {
+        flex-direction: column;
+        width: 100%;
+        gap: 12px;
+        margin-top: 35px;
+    }
+
+    .boton-respuesta {
+        width: min(260px, 90%);
+        padding: 14px 18px;
+        font-size: 10px;
+    }
+
 }
