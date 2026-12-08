@@ -657,7 +657,6 @@ function guardarCarta(texto, personaje) {
 
     mostrarCartasGuardadas();
 }
-
 // =============================
 // MY LETTERS — NAVEGACIÓN
 // =============================
@@ -697,5 +696,82 @@ botonVolverInicio.addEventListener("click", () => {
         top: 0,
         behavior: "smooth"
     });
+
+});
+// =============================
+// WRITING PROMPTS
+// =============================
+
+const preguntasDetonadoras = [
+
+    "¿Qué es algo que siempre quisiste decirle a alguien pero nunca tuviste la oportunidad?",
+
+    "¿Hay una memoria que siempre te hace sonreír. ¿Cuál es?",
+
+    "¿Qué le dirías a alguien que no has visto en mucho tiempo?",
+
+    "¿Si pudieras escribir una última oración, cuál sería?",
+    
+    "¿Qué es algo que nunca encontraste el momento adecuado para decir?",
+
+    "¿Qué le escribirías a tu yo más joven?",
+
+    "¿Hay una canción que te recuerda a alguien?",
+
+    "¿Qué deseas que alguien supiera de ti?",
+
+    "Si esta carta no tuviera consecuencias, ¿qué dirías?",
+
+    "¿Qué es un pequeño momento que aún recuerdas?"
+];
+
+const preguntaDetonadora =
+    document.getElementById("pregunta-detonadora");
+
+const botonOtraPregunta =
+    document.getElementById("otra-pregunta");
+
+const botonUsarPregunta =
+    document.getElementById("usar-pregunta");
+
+let preguntaSeleccionada = 0;
+
+// CAMBIAR PREGUNTA
+
+botonOtraPregunta.addEventListener("click", () => {
+
+    preguntaSeleccionada++;
+
+    if (preguntaSeleccionada >= preguntasDetonadoras.length) {
+        preguntaSeleccionada = 0;
+    }
+
+    preguntaDetonadora.textContent =
+        preguntasDetonadoras[preguntaSeleccionada];
+
+});
+
+// USAR PREGUNTA COMO INSPIRACIÓN
+
+botonUsarPregunta.addEventListener("click", () => {
+
+    const pregunta = preguntasDetonadoras[preguntaSeleccionada];
+
+    if (areaEscritura.value.trim() !== "") {
+        areaEscritura.value += "\n\n";
+    }
+
+    areaEscritura.value += pregunta + "\n\n";
+
+    // ACTUALIZAR EL CONTADOR
+    contadorCarta.textContent =
+        `${areaEscritura.value.length} / 1200`;
+
+    // QUITAR MENSAJES DE ERROR
+    mensajeCarta.textContent = "";
+    mensajeCarta.classList.remove("error-carta");
+
+    // LLEVAR AL USUARIO A ESCRIBIR
+    areaEscritura.focus();
 
 });

@@ -26,6 +26,7 @@
                 <a href="#personajes">PERSONAJES</a>
                 <a href="#recuerdos">FRAGMENTOS</a>
                 <a href="#cartas">CARTAS</a>
+                <a href="#about">ABOUT ME</a>
                 <a href="#mis-cartas">MY LETTERS</a>
             </nav>
 
@@ -300,6 +301,7 @@
             </div>
 
         </div>
+
         <!-- CARTAS -->
         <section class="encabezado-cartas">
             <p class="subtitulo-seccion">CHAPTER III</p>
@@ -308,21 +310,53 @@
                 Escoge tu personaje y escribe una carta que nunca será enviada.
             </p>
         </section>
+
         <section class="cartas" id="cartas">
 
-            <div class="contenedor-maquina">
-                <img src="./img/maquina.png" alt="Máquina de escribir" class="imagen-maquina">
+            <!-- INSPIRACIÓN -->
+            <div class="inspiracion-cartas">
+                <p class="inspiracion-etiqueta">
+                    A LITTLE HELP FOR YOUR HEART
+                </p>
 
-                <textarea class="area-escritura" id="area-escritura" placeholder="Comienza a escribir tu carta..."
-                    maxlength="1200" aria-describedby="contador-carta"></textarea>
+                <p id="pregunta-detonadora">
+                    Qué es algo que siempre quisiste decirle a alguien, pero nunca tuviste el valor de hacerlo?
+                </p>
+
+                <div class="botones-inspiracion">
+                    <button type="button" id="otra-pregunta">
+                        GIVE ME ANOTHER →
+                    </button>
+
+                    <button type="button" id="usar-pregunta">
+                        START WITH THIS
+                    </button>
+                </div>
+            </div>
+
+
+            <!-- MAQUINA DE ESCRIBIR -->
+            <div class="maquina-escritura">
+
+                <div class="contenedor-maquina">
+
+                    <img src="./img/maquina.png" alt="Máquina de escribir" class="imagen-maquina">
+
+                    <textarea class="area-escritura" id="area-escritura" placeholder="Comienza a escribir tu carta..."
+                        maxlength="1200" aria-describedby="contador-carta"></textarea>
+
+                </div>
 
                 <div class="meta-carta">
                     <span id="contador-carta">0 / 1200</span>
                 </div>
 
                 <p id="mensaje-carta" class="mensaje-carta" role="status"></p>
+
             </div>
 
+
+            <!-- INTERACCIÓN CON PERSONAJES -->
             <div class="interaccion-cartas">
 
                 <p class="instruccion-cartas">
@@ -330,145 +364,148 @@
                 </p>
 
                 <div class="seleccion-personaje">
+
                     <button type="button" class="personaje-carta" data-personaje="lea" aria-pressed="false">
                         LEA
                     </button>
 
-
                     <button type="button" class="personaje-carta" data-personaje="taehyung" aria-pressed="false">
                         TAEHYUNG
                     </button>
+
                 </div>
 
                 <button id="enviar-carta" class="boton-enviar-carta">
                     SEND YOUR LETTER ↗
                 </button>
+
                 <button id="saltar-respuesta" class="boton-saltar" hidden>
                     REVEAL THE LETTER
                 </button>
 
+            </div>
 
-                <div id="respuesta-carta" class="respuesta-carta" hidden>
+        </section>
 
-                    <button id="volver-cartas" class="volver-cartas">
-                        ← BACK TO YOUR LETTER
+
+
+        <div id="respuesta-carta" class="respuesta-carta" hidden>
+
+            <button id="volver-cartas" class="volver-cartas">
+                ← BACK TO YOUR LETTER
+            </button>
+
+            <div class="escena-completa">
+
+                <p class="titulo-respuesta">SOME WORDS WERE MEANT TO FIND YOU</p>
+
+                <div class="sobre-3d" id="sobre-3d">
+
+                    <div class="sobre-fondo"></div>
+
+                    <article class="carta-recibida" id="carta-recibida">
+                        <p id="nombre-respuesta"></p>
+
+                        <div id="texto-respuesta"></div>
+
+                        <p id="firma-respuesta"></p>
+                    </article>
+
+                    <div class="sobre-frente"></div>
+
+                    <div class="sobre-solapa"></div>
+
+                    <div class="sello-cera" id="sello-cera">L</div>
+
+                </div>
+
+                <p class="nota-respuesta">A LITTLE SOMETHING, JUST FOR YOU.</p>
+
+                <div class="acciones-respuesta" id="acciones-respuesta" hidden>
+
+                    <button id="leer-de-nuevo" class="boton-respuesta">
+                        READ AGAIN ↗
                     </button>
 
-                    <div class="escena-completa">
+                    <button id="escribir-otra" class="boton-respuesta">
+                        WRITE ANOTHER ↗
+                    </button>
 
-                        <p class="titulo-respuesta">SOME WORDS WERE MEANT TO FIND YOU</p>
-
-                        <div class="sobre-3d" id="sobre-3d">
-
-                            <div class="sobre-fondo"></div>
-
-                            <article class="carta-recibida" id="carta-recibida">
-                                <p id="nombre-respuesta"></p>
-
-                                <div id="texto-respuesta"></div>
-
-                                <p id="firma-respuesta"></p>
-                            </article>
-
-                            <div class="sobre-frente"></div>
-
-                            <div class="sobre-solapa"></div>
-
-                            <div class="sello-cera" id="sello-cera">L</div>
-
-                        </div>
-
-                        <p class="nota-respuesta">A LITTLE SOMETHING, JUST FOR YOU.</p>
-
-                        <div class="acciones-respuesta" id="acciones-respuesta" hidden>
-
-                            <button id="leer-de-nuevo" class="boton-respuesta">
-                                READ AGAIN ↗
-                            </button>
-
-                            <button id="escribir-otra" class="boton-respuesta">
-                                WRITE ANOTHER ↗
-                            </button>
-
-                            <button id="descubrir-historia" class="boton-respuesta">
-                                DISCOVER THE STORY ↗
-                            </button>
-
-                        </div>
-
-                    </div>
+                    <button id="descubrir-historia" class="boton-respuesta">
+                        DISCOVER THE STORY ↗
+                    </button>
 
                 </div>
 
             </div>
 
-        </section>
+        </div>
+    <!-- ABOUT THE AUTHOR -->
 
-        <!-- ABOUT THE AUTHOR -->
+    <section class="about-author" id="about">
 
-        <section class="about-author" id="about">
+        <div class="about-encabezado">
+            <p class="subtitulo-seccion">THE FINAL CHAPTER</p>
+            <h2>The Girl Behind the Pages</h2>
+        </div>
 
-            <div class="about-encabezado">
-                <p class="subtitulo-seccion">THE FINAL CHAPTER</p>
-                <h2>The Girl Behind the Pages</h2>
+        <div class="about-contenido">
+
+            <div class="about-fotografia">
+                <div class="marco-fotografia">
+                    <img src="./img/natmorita.JPG" alt="Nat Morita">
+                    <p>THE ONE WHO WRITES ♡</p>
+                </div>
             </div>
 
-            <div class="about-contenido">
+            <div class="about-texto">
 
-                <div class="about-fotografia">
-                    <div class="marco-fotografia">
-                        <img src="./img/natmorita.JPG" alt="Nat Morita">
-                        <p>THE ONE WHO WRITES ♡</p>
-                    </div>
-                </div>
+                <p class="about-etiqueta">A LITTLE ABOUT ME</p>
 
-                <div class="about-texto">
+                <h3>Nat Morita</h3>
 
-                    <p class="about-etiqueta">A LITTLE ABOUT ME</p>
+                <p class="about-tagline">
+                    Professional overthinker.
+                    <span>Escritora por obsesión.</span>
+                </p>
 
-                    <h3>Nat Morita</h3>
-
-                    <p class="about-tagline">
-                        Professional overthinker.
-                        <span>Escritora por obsesión.</span>
+                <div class="about-descripcion">
+                    <p>
+                        <em>Siempre</em> he tenido historias en la cabeza.
+                        Empecé escribiendo por el simple placer de imaginar
+                        <em>personajes, mundos y vidas</em> que NO existían
+                        en ningún otro lugar.
                     </p>
 
-                    <div class="about-descripcion">
-                        <p>
-                            <em>Siempre</em> he tenido historias en la cabeza.
-                            Empecé escribiendo por el simple placer de imaginar
-                            <em>personajes, mundos y vidas</em> que NO existían
-                            en ningún otro lugar.
-                        </p>
+                    <p>
+                        Algunas llegaron a <em>Wattpad</em>, otras encontraron
+                        su camino hasta TikTok y muchas siguen guardadas en
+                        <em>mis cuadernos.</em>
+                    </p>
 
-                        <p>
-                            Algunas llegaron a <em>Wattpad</em>, otras encontraron
-                            su camino hasta TikTok y muchas siguen guardadas en
-                            <em>mis cuadernos.</em>
-                        </p>
-
-                        <p>
-                            <strong>HOY</strong> sigo escribiendo. Porque, al parecer,
-                            siempre hay algo más que contar.
-                        </p>
-                    </div>
-
-                    <a href="https://www.wattpad.com/user/foolforKook" target="_blank" rel="noopener noreferrer"
-                        class="about-wattpad">
-                        FIND ME ON WATTPAD ↗
-                    </a>
-
+                    <p>
+                        <strong>HOY</strong> sigo escribiendo. Porque, al parecer,
+                        siempre hay algo más que contar.
+                    </p>
                 </div>
 
+                <a href="https://www.wattpad.com/user/foolforKook" target="_blank" rel="noopener noreferrer"
+                    class="about-wattpad">
+                    FIND ME ON WATTPAD ↗
+                </a>
+
             </div>
 
-            <div class="about-cierre">
-                <p>Thank you for being part of this little world.</p>
-                <span>Written with love, Nat ♡</span>
-            </div>
-        </section>
+        </div>
+
+        <div class="about-cierre">
+            <p>Thank you for being part of this little world.</p>
+            <span>Written with love, Nat ♡</span>
+        </div>
+    </section>
 
     </div>
+
 
     <!-- MY UNSENT LETTERS -->
     <section class="mis-cartas" id="mis-cartas">

@@ -282,12 +282,15 @@ body {
     display: block;
 }
 
+
 .area-escritura {
     position: absolute;
     top: 11%;
     left: 25%;
     width: 50%;
     height: 35%;
+
+    z-index: 5;
 
     background: transparent;
     border: none;
@@ -1229,7 +1232,7 @@ body {
 
 .marco-fotografia p {
     font-family: 'Perandory', sans-serif;
-    font-size: 12px;
+    font-size: 16px;
     letter-spacing: 2px;
     text-align: center;
     margin: 15px 0 0;
@@ -1299,7 +1302,7 @@ body {
     border-bottom: 1px solid #a77d9b;
     color: #52375b;
     font-family: 'Perandory', sans-serif;
-    font-size: 13px;
+    font-size: 16px;
     letter-spacing: 2px;
     text-decoration: none;
     transition: all 0.3s ease;
@@ -1640,9 +1643,23 @@ body {
 }
 
 
-/* =============================
+
+/* =================================
    MY UNSENT LETTERS — ARCHIVE
-============================= */
+================================= */
+
+.mis-cartas {
+    display: none;
+    min-height: 100vh;
+    padding: 120px 8%;
+    background: #f3ede5;
+    color: #52375b;
+    text-align: center;
+}
+
+.mis-cartas.vista-activa {
+    display: block;
+}
 
 /* ENCABEZADO */
 
@@ -1659,7 +1676,6 @@ body {
     font-family: 'Amoresa', serif;
     font-size: clamp(3rem, 6vw, 5rem);
     font-weight: normal;
-    color: #52375b;
     margin: 15px 0;
 }
 
@@ -1667,7 +1683,7 @@ body {
     color: #80546d;
 }
 
-/* CONTENEDOR DE CARTAS */
+/* CONTENEDOR */
 
 .contenido-mis-cartas {
     width: min(1050px, 100%);
@@ -1758,10 +1774,52 @@ body {
     white-space: pre-wrap;
 }
 
-/* BOTÓN DE REGRESO */
+/* ELIMINAR CARTA */
+
+.eliminar-carta {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    background: transparent;
+    border: none;
+    color: #a77d9b;
+    font-family: Georgia, serif;
+    font-size: 25px;
+    cursor: pointer;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.eliminar-carta:hover {
+    color: #52375b;
+    transform: rotate(90deg);
+}
+
+/* VOLVER AL INICIO */
 
 .boton-volver-inicio {
-    margin-top: 20px;
+    display: block;
+    margin: 20px auto 55px 0;
+    padding: 10px 0;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #a77d9b;
+    color: #52375b;
+    font-family: 'Perandory', sans-serif;
+    font-size: 13px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.boton-volver-inicio:hover {
+    color: #a77d9b;
+    border-color: #52375b;
+}
+
+/* NAVEGACIÓN ENTRE VISTAS */
+
+#pagina-principal.oculta {
+    display: none;
 }
 
 /* RESPONSIVE */
@@ -1789,29 +1847,86 @@ body {
     .estado-vacio {
         padding: 45px 22px;
     }
-
 }
 
-/* DELETE LETTER */
+/* =============================
+   WRITING PROMPTS
+============================= */
 
-.carta-guardada {
-    position: relative;
+.inspiracion-cartas {
+    max-width: 650px;
+    margin: 0 auto 35px;
+    padding: 28px 25px;
+    background: #faf7f1;
+    border: 1px solid rgba(167, 125, 155, 0.3);
+    text-align: center;
 }
 
-.eliminar-carta {
-    position: absolute;
-    top: 12px;
-    right: 16px;
-    background: transparent;
-    border: none;
+.inspiracion-etiqueta {
+    font-family: 'Perandory', sans-serif;
+    font-size: 16px;
+    letter-spacing: 3px;
+
     color: #a77d9b;
-    font-family: Georgia, serif;
-    font-size: 25px;
-    cursor: pointer;
-    transition: color 0.3s ease, transform 0.3s ease;
+    margin-bottom: 18px;
 }
 
-.eliminar-carta:hover {
+#pregunta-detonadora {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 18px;
+    line-height: 1.7;
+
     color: #52375b;
-    transform: rotate(90deg);
+    min-height: 55px;
+
+    transition: opacity 0.3s ease;
+}
+
+.botones-inspiracion {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+
+    margin-top: 22px;
+}
+
+.botones-inspiracion button {
+    background: transparent;
+    border: 1px solid #a77d9b;
+
+    padding: 12px 18px;
+
+    font-family: 'Perandory', sans-serif;
+    font-size: 16px;
+    letter-spacing: 2px;
+
+    color: #52375b;
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+.botones-inspiracion button:hover {
+    background: #52375b;
+    color: #f3ede5;
+    border-color: #52375b;
+}
+
+@media (max-width: 600px) {
+
+    .inspiracion-cartas {
+        padding: 25px 18px;
+    }
+
+    #pregunta-detonadora {
+        font-size: 16px;
+    }
+
+    .botones-inspiracion {
+        flex-direction: column;
+        align-items: center;
+    }
+
 }
