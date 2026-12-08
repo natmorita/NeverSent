@@ -18,9 +18,18 @@
     box-sizing: border-box;
 }
 
+html,
 body {
-    background-color: #111;
-    color: white;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #ffffff;
+    color: #a77d9b;
 }
 
 /* PORTADA */
@@ -154,7 +163,7 @@ body {
 
 .subtitulo-seccion {
     font-family: 'Perandory', sans-serif;
-    font-size: 13px;
+    font-size: 16px;
     letter-spacing: 5px;
     margin-bottom: 18px;
 }
@@ -305,7 +314,7 @@ body {
 
 .instruccion-cartas {
     font-family: 'Perandory', sans-serif;
-    font-size: 14px;
+    font-size: 18px;
     letter-spacing: 3px;
     margin-bottom: 25px;
 }
@@ -338,43 +347,45 @@ body {
 }
 
 /* SEND YOUR LETTER */
-
 .boton-enviar-carta {
+    position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-width: 245px;
-    padding: 17px 35px;
 
-    background: #52375b;
-    border: 1px solid #52375b;
-    color: #f3ede5;
+    min-width: 260px;
+    padding: 18px 38px;
+
+    background: #faf7f1;
+    border: 1px solid #a77d9b;
+    color: #52375b;
 
     font-family: 'Perandory', sans-serif;
-    font-size: 14px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
+    font-size: 15px;
+    letter-spacing: 4px;
 
     cursor: pointer;
 
     transition:
-        background 0.35s ease,
-        color 0.35s ease,
-        transform 0.35s ease,
-        box-shadow 0.35s ease;
-
-    box-shadow: 0 5px 15px rgba(82, 55, 91, 0.12);
+        background 0.4s ease,
+        color 0.4s ease,
+        border-color 0.4s ease,
+        transform 0.4s ease,
+        box-shadow 0.4s ease;
 }
 
 .boton-enviar-carta:hover {
-    background: transparent;
-    color: #52375b;
-    transform: translateY(-3px);
-    box-shadow: 0 9px 20px rgba(82, 55, 91, 0.12);
+    background: #52375b;
+    border-color: #52375b;
+    color: #f3ede5;
+
+    transform: translateY(-4px);
+
+    box-shadow: 0 10px 25px rgba(82, 55, 91, 0.15);
 }
 
 .boton-enviar-carta:active {
-    transform: translateY(0);
+    transform: translateY(-1px);
     box-shadow: none;
 }
 
@@ -409,16 +420,18 @@ body {
         padding: 11px 22px;
     }
 
+
     .boton-enviar-carta {
-        min-width: 215px;
-        padding: 15px 25px;
-        font-size: 12px;
-        letter-spacing: 2px;
+        min-width: 225px;
+        padding: 16px 25px;
+        font-size: 13px;
+        letter-spacing: 3px;
     }
+
 }
 
 /* =================================
-   PRÓLOGO — LEAVE A LIGHT ON
+   PRÓLOGO
 ================================= */
 
 .contenedor-prologo {
@@ -572,6 +585,8 @@ body {
     background: #f3ede5;
     color: #52375b;
     text-align: center;
+    font-size: 40px;
+    font-family: 'Amoresa', serif;
 }
 
 .recuerdos {
@@ -640,7 +655,7 @@ body {
 
 .etiqueta-recuerdo {
     font-family: 'Perandory', sans-serif;
-    font-size: 13px;
+    font-size: 15px;
     letter-spacing: 3px;
     color: #a77d9b;
     margin-bottom: 15px;
@@ -663,7 +678,7 @@ body {
 
 .abrir-recuerdo {
     font-family: 'Perandory', sans-serif;
-    font-size: 13px;
+    font-size: 16px;
     letter-spacing: 2px;
     color: #a77d9b;
 }
@@ -768,7 +783,7 @@ body {
 
 .firma-recuerdo {
     font-family: 'Perandory', sans-serif;
-    font-size: 12px;
+    font-size: 15px;
     letter-spacing: 4px;
     text-align: center;
     margin-top: 45px;
@@ -997,7 +1012,7 @@ body {
 
 #nombre-respuesta {
     font-family: 'Perandory', sans-serif;
-    font-size: 13px;
+    font-size: 16px;
     letter-spacing: 3px;
     color: #a77d9b;
     margin-bottom: 35px;
@@ -1021,7 +1036,7 @@ body {
 .nota-respuesta {
     margin-top: 55px;
     font-family: 'Perandory', sans-serif;
-    font-size: 11px;
+    font-size: 16px;
     letter-spacing: 4px;
     color: #987b8c;
     text-align: center;
@@ -1051,8 +1066,8 @@ body {
     padding: 15px 22px;
     color: #80546d;
     font-family: 'Perandory', sans-serif;
-    font-size: 11px;
-    letter-spacing: 2px;
+    font-size: 16px;
+    letter-spacing: 3px;
     cursor: pointer;
     transition: all 0.35s ease;
 }
@@ -1136,7 +1151,7 @@ body {
     .boton-respuesta {
         width: min(260px, 90%);
         padding: 14px 18px;
-        font-size: 10px;
+        font-size: 16px;
     }
 
 }
@@ -1163,7 +1178,7 @@ body {
 .about-encabezado .subtitulo-seccion {
     color: #a77d9b;
     letter-spacing: 4px;
-    font-size: 11px;
+    font-size: 20px;
 }
 
 .about-encabezado h2 {
@@ -1229,7 +1244,7 @@ body {
 
 .about-etiqueta {
     font-family: 'Perandory', sans-serif;
-    font-size: 12px;
+    font-size: 20px;
     letter-spacing: 4px;
     color: #a77d9b;
     margin-bottom: 15px;
@@ -1245,7 +1260,7 @@ body {
 .about-tagline {
     font-family: 'Perandory', sans-serif;
     font-size: 17px;
-    letter-spacing: 1px;
+    letter-spacing: 3px;
     line-height: 1.6;
     margin-bottom: 30px;
 }
@@ -1315,7 +1330,7 @@ body {
     display: block;
     margin-top: 12px;
     font-family: 'Perandory', sans-serif;
-    font-size: 11px;
+    font-size: 20px;
     letter-spacing: 3px;
     color: #a77d9b;
 }
@@ -1366,4 +1381,437 @@ body {
     .about-cierre p {
         font-size: 23px;
     }
+}
+
+@media (max-width: 600px) {
+
+    .titulo {
+        font-size: clamp(2.5rem, 10vw, 4rem);
+    }
+
+    .texto-portada {
+        left: 5%;
+        right: 5%;
+        bottom: 8%;
+        font-size: 1.2rem;
+    }
+
+}
+
+.meta-carta {
+    width: min(500px, 90%);
+    display: flex;
+    justify-content: space-between;
+    margin-top: 8px;
+    color: #987b8c;
+    font-family: 'Perandory', sans-serif;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+#mensaje-carta {
+    color: #9b536d;
+}
+
+.boton-saltar {
+    margin-top: 18px;
+    border: none;
+    background: transparent;
+    color: #80546d;
+    font-family: 'Perandory', sans-serif;
+    letter-spacing: 2px;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+.boton-saltar:hover {
+    opacity: .6;
+}
+
+.personaje-carta:focus-visible,
+.boton-saltar:focus-visible {
+    outline: 2px solid #80546d;
+    outline-offset: 5px;
+}
+
+.carta-recibida {
+    max-height: 75vh;
+    overflow-y: auto;
+}
+
+@media (max-width: 600px) {
+    .carta-recibida {
+        width: 92%;
+        left: 4%;
+        padding: 28px 20px;
+    }
+
+    #texto-respuesta {
+        font-size: 15px;
+        line-height: 1.75;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+/* DETALLES DE LA MÁQUINA */
+
+.meta-carta {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 10px;
+    font-size: 17px;
+    color: #80546d;
+}
+
+#contador-carta {
+    color: #80546d;
+    font-family: 'Perandory', sans-serif;
+    font-size: 17px;
+    letter-spacing: 1px;
+}
+
+.mensaje-carta {
+    min-height: 20px;
+    margin: 10px 0 0;
+    text-align: center;
+    font-family: 'Perandory', serif;
+    font-size: 19px;
+    font-style: italic;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    letter-spacing: 3px;
+}
+
+.mensaje-carta.error-carta {
+    opacity: 1;
+    animation: aparecer-mensaje 0.3s ease;
+}
+
+@keyframes aparecer-mensaje {
+    from {
+        transform: translateY(4px);
+    }
+
+    to {
+        transform: translateY(0);
+    }
+}
+
+/* =============================
+   MY UNSENT LETTERS
+============================= */
+
+.mis-cartas {
+    min-height: 600px;
+    padding: 120px 8%;
+    background: #f3ede5;
+    text-align: center;
+}
+
+.encabezado-mis-cartas {
+    margin-bottom: 65px;
+}
+
+.encabezado-mis-cartas h2 {
+    font-family: 'Amoresa', serif;
+    font-size: clamp(3rem, 6vw, 5rem);
+    font-weight: normal;
+    color: #52375b;
+    margin: 15px 0;
+}
+
+.contenido-mis-cartas {
+    width: min(900px, 100%);
+    margin: 0 auto;
+}
+
+/* ESTADO VACÍO */
+
+.estado-vacio {
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 55px 35px;
+    border: 1px solid rgba(82, 55, 91, 0.25);
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.sobre-vacio {
+    font-size: 35px;
+    color: #a77d9b;
+    margin: 0 0 20px;
+}
+
+.estado-vacio h3 {
+    font-family: 'Amoresa', serif;
+    font-size: 2.5rem;
+    font-weight: normal;
+    color: #52375b;
+    margin: 0 0 15px;
+}
+
+.estado-vacio p:not(.sobre-vacio) {
+    font-family: 'Perandory', serif;
+    font-size: 17px;
+    line-height: 1.8;
+    color: #80546d;
+}
+
+.enlace-escribir {
+    display: inline-block;
+    margin-top: 25px;
+    padding-bottom: 7px;
+    border-bottom: 1px solid #a77d9b;
+    color: #52375b;
+    font-family: 'Perandory', sans-serif;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-decoration: none;
+    transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.enlace-escribir:hover {
+    color: #a77d9b;
+    border-color: #52375b;
+}
+
+/* MY LETTERS — SECCIÓN OCULTA */
+
+.mis-cartas {
+    display: none;
+}
+
+.mis-cartas.activa {
+    display: block;
+}
+
+/* =============================
+   NAVEGACIÓN ENTRE VISTAS
+============================= */
+
+/* OCULTAR LA PÁGINA PRINCIPAL */
+
+#pagina-principal.oculta {
+    display: none;
+}
+
+/* VISTA MY LETTERS */
+
+.mis-cartas {
+    display: none;
+    min-height: 100vh;
+}
+
+.mis-cartas.vista-activa {
+    display: block;
+}
+
+/* BOTÓN DE REGRESO — MY LETTERS */
+
+.boton-volver-inicio {
+    display: block;
+    margin: 0 auto 55px 0;
+    padding: 10px 0;
+
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #a77d9b;
+
+    color: #52375b;
+    font-family: 'Perandory', sans-serif;
+    font-size: 13px;
+    letter-spacing: 2px;
+
+    cursor: pointer;
+    transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.boton-volver-inicio:hover {
+    color: #a77d9b;
+    border-color: #52375b;
+}
+
+
+/* =============================
+   MY UNSENT LETTERS — ARCHIVE
+============================= */
+
+/* ENCABEZADO */
+
+.encabezado-mis-cartas {
+    text-align: center;
+    margin-bottom: 75px;
+}
+
+.encabezado-mis-cartas .subtitulo-seccion {
+    color: #a77d9b;
+}
+
+.encabezado-mis-cartas h2 {
+    font-family: 'Amoresa', serif;
+    font-size: clamp(3rem, 6vw, 5rem);
+    font-weight: normal;
+    color: #52375b;
+    margin: 15px 0;
+}
+
+.encabezado-mis-cartas .frase-seccion {
+    color: #80546d;
+}
+
+/* CONTENEDOR DE CARTAS */
+
+.contenido-mis-cartas {
+    width: min(1050px, 100%);
+    margin: 0 auto 75px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 35px;
+    text-align: left;
+}
+
+/* ESTADO VACÍO */
+
+.estado-vacio {
+    grid-column: 1 / -1;
+    max-width: 550px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 65px 35px;
+    border: 1px solid rgba(82, 55, 91, 0.2);
+    background: #faf7f1;
+    text-align: center;
+    box-shadow: 0 12px 30px rgba(82, 55, 91, 0.06);
+}
+
+.sobre-vacio {
+    font-size: 45px;
+    color: #a77d9b;
+    margin-bottom: 20px;
+}
+
+.estado-vacio h3 {
+    font-family: 'Amoresa', serif;
+    font-size: 38px;
+    font-weight: normal;
+    color: #52375b;
+    margin-bottom: 18px;
+}
+
+.estado-vacio p:not(.sobre-vacio) {
+    font-family: Georgia, serif;
+    font-size: 16px;
+    line-height: 1.9;
+    color: #80546d;
+}
+
+/* CARTAS GUARDADAS */
+
+.carta-guardada {
+    position: relative;
+    min-height: 260px;
+    padding: 38px 35px;
+    background: #faf7f1;
+    border: 1px solid rgba(167, 125, 155, 0.35);
+    box-shadow: 0 10px 25px rgba(82, 55, 91, 0.07);
+    color: #52375b;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    overflow-wrap: anywhere;
+}
+
+.carta-guardada:nth-child(even) {
+    transform: translateY(18px) rotate(1deg);
+}
+
+.carta-guardada:nth-child(odd) {
+    transform: rotate(-1deg);
+}
+
+.carta-guardada:hover {
+    transform: translateY(-7px) rotate(0deg);
+    box-shadow: 0 18px 35px rgba(82, 55, 91, 0.13);
+}
+
+.carta-guardada p:first-child {
+    font-family: 'Perandory', sans-serif;
+    font-size: 14px;
+    letter-spacing: 3px;
+    color: #a77d9b;
+    padding-bottom: 18px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid rgba(167, 125, 155, 0.3);
+}
+
+.carta-guardada p:last-child {
+    font-family: Georgia, serif;
+    font-size: 16px;
+    line-height: 1.9;
+    color: #65556a;
+    white-space: pre-wrap;
+}
+
+/* BOTÓN DE REGRESO */
+
+.boton-volver-inicio {
+    margin-top: 20px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 650px) {
+
+    .mis-cartas {
+        padding: 85px 7%;
+    }
+
+    .encabezado-mis-cartas {
+        margin-bottom: 50px;
+    }
+
+    .contenido-mis-cartas {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .carta-guardada:nth-child(even),
+    .carta-guardada:nth-child(odd) {
+        transform: none;
+    }
+
+    .estado-vacio {
+        padding: 45px 22px;
+    }
+
+}
+
+/* DELETE LETTER */
+
+.carta-guardada {
+    position: relative;
+}
+
+.eliminar-carta {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    background: transparent;
+    border: none;
+    color: #a77d9b;
+    font-family: Georgia, serif;
+    font-size: 25px;
+    cursor: pointer;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.eliminar-carta:hover {
+    color: #52375b;
+    transform: rotate(90deg);
 }

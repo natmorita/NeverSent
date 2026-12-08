@@ -167,42 +167,42 @@ const recuerdos = [
         etiqueta: "LEA'S POV",
         titulo: "The Beginning",
         texto: `
-            <p>—Obviamente, nunca me enamoraría de ti, bobo —dije, tratando de disimular.</p>
+<p>—Obviamente, nunca me enamoraría de ti, bobo —dije, tratando de disimular.</p>
 
-            <p>Pero la verdad era otra. Una que llevaba demasiado tiempo guardándome.</p>
+<p>Pero la verdad era otra. Una que llevaba demasiado tiempo guardándome.</p>
 
-            <p><em>«No me importan los otros chicos... me gustas TÚ».</em></p>
+<p><em>«No me importan los otros chicos... me gustas TÚ».</em></p>
 
-            <p>Él seguía siendo mi mejor amigo. Para mí, cada pequeño momento significaba algo; para él, quizá solo era otro día juntos.</p>
+<p>Él seguía siendo mi mejor amigo. Para mí, cada pequeño momento significaba algo; para él, quizá solo era otro día juntos.</p>
 
-            <p>Y así comenzaba todo: con sentimientos que nunca encontraron el momento adecuado para convertirse en palabras.</p>
-        `
+<p>Y así comenzaba todo: con sentimientos que nunca encontraron el momento adecuado para convertirse en palabras.</p>
+`
     },
 
     {
         etiqueta: "TAEHYUNG'S POV",
         titulo: "The Things We Lost",
         texto: `
-            <p>«Se fue... cruzó la gran puerta y desapareció de mi vista... pero no de mi corazón ni de mi mente».</p>
+<p>«Se fue... cruzó la gran puerta y desapareció de mi vista... pero no de mi corazón ni de mi mente».</p>
 
-            <p>Hay despedidas que no terminan cuando alguien se marcha. Algunas se quedan en las canciones, en los lugares conocidos y en todos esos pequeños detalles que de pronto nos recuerdan a alguien.</p>
+<p>Hay despedidas que no terminan cuando alguien se marcha. Algunas se quedan en las canciones, en los lugares conocidos y en todos esos pequeños detalles que de pronto nos recuerdan a alguien.</p>
 
-            <p>Quizá lo más difícil no fue verla irse, sino aprender a continuar sin saber si volvería a verla.</p>
-        `
+<p>Quizá lo más difícil no fue verla irse, sino aprender a continuar sin saber si volvería a verla.</p>
+`
     },
 
     {
         etiqueta: "MONACO · BOTH SIDES",
         titulo: "Somewhere in Monaco",
         texto: `
-            <p>Tres años pueden cambiar muchas cosas: los lugares que llamamos hogar, las personas que nos acompañan y la versión de nosotros mismos que dejamos atrás.</p>
+<p>Tres años pueden cambiar muchas cosas: los lugares que llamamos hogar, las personas que nos acompañan y la versión de nosotros mismos que dejamos atrás.</p>
 
-            <p>Lea había construido una vida nueva en Mónaco. Pero algunas historias tienen una manera muy particular de volver a encontrarse.</p>
+<p>Lea había construido una vida nueva en Mónaco. Pero algunas historias tienen una manera muy particular de volver a encontrarse.</p>
 
-            <p>—Te extrañé mucho, niñita.</p>
+<p>—Te extrañé mucho, niñita.</p>
 
-            <p>Y por un instante, todo lo que había quedado en el pasado pareció estar mucho más cerca de lo que imaginaban.</p>
-        `
+<p>Y por un instante, todo lo que había quedado en el pasado pareció estar mucho más cerca de lo que imaginaban.</p>
+`
     }
 ];
 
@@ -246,28 +246,44 @@ document.addEventListener("keydown", (evento) => {
 });
 
 
+
 // =============================
 // DEAR, SOMEONE... — SELECCIÓN
 // =============================
 
 const botonesPersonaje = document.querySelectorAll(".personaje-carta");
+const areaEscritura = document.getElementById("area-escritura");
+const contadorCarta = document.getElementById("contador-carta");
+const mensajeCarta = document.getElementById("mensaje-carta");
 
 let personajeSeleccionado = null;
+
+// ACTUALIZAR EL CONTADOR
+
+areaEscritura.addEventListener("input", () => {
+    contadorCarta.textContent = `${areaEscritura.value.length} / 1200`;
+
+    mensajeCarta.textContent = "";
+    mensajeCarta.classList.remove("error-carta");
+});
+
+// SELECCIONAR PERSONAJE
 
 botonesPersonaje.forEach((boton) => {
 
     boton.addEventListener("click", () => {
 
-        // GUARDAR EL PERSONAJE ELEGIDO
         personajeSeleccionado = boton.dataset.personaje;
 
-        // QUITAR LA SELECCIÓN ANTERIOR
         botonesPersonaje.forEach((otroBoton) => {
             otroBoton.classList.remove("seleccionado");
+            otroBoton.setAttribute("aria-pressed", "false");
         });
 
-        // MARCAR EL BOTÓN ACTUAL
         boton.classList.add("seleccionado");
+        boton.setAttribute("aria-pressed", "true");
+
+        mensajeCarta.textContent = "";
 
     });
 
@@ -278,7 +294,6 @@ botonesPersonaje.forEach((boton) => {
 // DEAR, SOMEONE... — RESPUESTAS
 // =============================
 
-const areaEscritura = document.getElementById("area-escritura");
 const botonEnviarCarta = document.getElementById("enviar-carta");
 const respuestaCarta = document.getElementById("respuesta-carta");
 const nombreRespuesta = document.getElementById("nombre-respuesta");
@@ -501,22 +516,36 @@ botonDescubrirHistoria.addEventListener("click", () => {
 });
 
 
+
 // ENVIAR LA CARTA
 
 botonEnviarCarta.addEventListener("click", () => {
 
     const carta = areaEscritura.value.trim();
 
+    // VALIDAR PERSONAJE
     if (!personajeSeleccionado) {
-        alert("Primero elige a quién quieres escribirle.");
+        mensajeCarta.textContent = "Primero elige a quién quieres escribirle.";
+        mensajeCarta.classList.add("error-carta");
         return;
     }
 
+    // VALIDAR EXTENSIÓN
     if (carta.length < 10) {
-        alert("Escribe un poquito más antes de enviar tu carta.");
+        mensajeCarta.textContent = "Tu carta necesita un poquito más de palabras.";
+        mensajeCarta.classList.add("error-carta");
+        areaEscritura.focus();
         return;
     }
 
+    // LIMPIAR MENSAJES
+    mensajeCarta.textContent = "";
+    mensajeCarta.classList.remove("error-carta");
+
+    // GUARDAR LA CARTA
+    guardarCarta(carta, personajeSeleccionado);
+
+    // IDENTIFICAR TEMA
     const tema = detectarTema(carta);
 
     const respuesta = respuestasCartas[personajeSeleccionado][tema];
@@ -530,3 +559,143 @@ botonEnviarCarta.addEventListener("click", () => {
 
 });
 
+// =============================
+// MY UNSENT LETTERS
+// =============================
+
+const contenedorMisCartas = document.getElementById("contenido-mis-cartas");
+
+const estadoVacio = document.getElementById("estado-vacio");
+
+// OBTENER CARTAS GUARDADAS
+
+function obtenerCartasGuardadas() {
+
+    const cartas = localStorage.getItem("neverSentLetters");
+
+    return cartas ? JSON.parse(cartas) : [];
+
+}
+// MOSTRAR CARTAS GUARDADAS
+
+function mostrarCartasGuardadas() {
+
+    const cartas = obtenerCartasGuardadas();
+
+    // MOSTRAR MENSAJE SI NO HAY CARTAS
+
+    estadoVacio.hidden = cartas.length > 0;
+
+    // LIMPIAR CARTAS ANTERIORES
+
+    contenedorMisCartas.querySelectorAll(".carta-guardada").forEach(carta => {
+        carta.remove();
+    });
+
+    // CREAR UNA TARJETA POR CADA CARTA
+
+    cartas.forEach((carta) => {
+        const tarjeta = document.createElement("article");
+        tarjeta.classList.add("carta-guardada");
+
+        const destinatario = document.createElement("p");
+        destinatario.textContent =
+            carta.personaje === "lea" ? "A LETTER TO LEA" : "A LETTER TO TAEHYUNG";
+
+        const texto = document.createElement("p");
+        texto.textContent = carta.texto;
+
+        const eliminar = document.createElement("button");
+        eliminar.classList.add("eliminar-carta");
+        eliminar.textContent = "×";
+        eliminar.setAttribute("aria-label", "Delete letter");
+
+        eliminar.addEventListener("click", () => {
+            const cartasActualizadas = obtenerCartasGuardadas()
+                .filter(item => item.id !== carta.id);
+
+            localStorage.setItem(
+                "neverSentLetters",
+                JSON.stringify(cartasActualizadas)
+            );
+
+            mostrarCartasGuardadas();
+        });
+
+        tarjeta.appendChild(eliminar);
+        tarjeta.appendChild(destinatario);
+        tarjeta.appendChild(texto);
+
+        contenedorMisCartas.appendChild(tarjeta);
+    });
+}
+
+
+// ACTUALIZAR LA COLECCIÓN AL CARGAR LA PÁGINA
+
+mostrarCartasGuardadas();
+
+// GUARDAR UNA NUEVA CARTA
+
+function guardarCarta(texto, personaje) {
+
+    const cartas = obtenerCartasGuardadas();
+
+    const nuevaCarta = {
+        id: Date.now(),
+        personaje: personaje,
+        texto: texto,
+        fecha: new Date().toLocaleDateString()
+    };
+
+    cartas.push(nuevaCarta);
+
+    localStorage.setItem(
+        "neverSentLetters",
+        JSON.stringify(cartas)
+    );
+
+    mostrarCartasGuardadas();
+}
+
+// =============================
+// MY LETTERS — NAVEGACIÓN
+// =============================
+
+const paginaPrincipal = document.getElementById("pagina-principal");
+const vistaMisCartas = document.getElementById("mis-cartas");
+
+const enlaceMenuMisCartas = document.querySelector('.menu a[href="#mis-cartas"]');
+const botonVolverInicio = document.getElementById("volver-inicio");
+
+// ABRIR MY LETTERS
+
+enlaceMenuMisCartas.addEventListener("click", (evento) => {
+
+    evento.preventDefault();
+
+    paginaPrincipal.classList.add("oculta");
+    vistaMisCartas.classList.add("vista-activa");
+
+    mostrarCartasGuardadas();
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+});
+
+// REGRESAR A NEVER SENT
+
+botonVolverInicio.addEventListener("click", () => {
+
+    vistaMisCartas.classList.remove("vista-activa");
+    paginaPrincipal.classList.remove("oculta");
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+});
